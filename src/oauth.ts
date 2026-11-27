@@ -75,7 +75,7 @@ export async function registerClient(origin: string, clientName: string): Promis
 			client_name: clientName,
 			redirect_uris: [REGISTERED_REDIRECT],
 			scope: SCOPES.join(' '),
-			logo_uri: 'https://hubris.pw/app-icons/icon-192.png',
+			logo_uri: 'https://hubris.pro/app-icons/icon-192.png',
 		}),
 	});
 	if (!res.ok) throw await oauthFailure(res, 'Client registration failed');

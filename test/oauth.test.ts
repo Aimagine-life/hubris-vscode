@@ -62,13 +62,13 @@ test('PKCE challenge is the S256 hash of the verifier', () => {
 });
 
 test('authorize URL encodes spaces as %20 and asks for offline access', () => {
-	const url = buildAuthorizeUrl('https://api.hubris.pw', {
+	const url = buildAuthorizeUrl('https://api.hubris.pro', {
 		clientId: 'c',
 		redirectUri: 'http://127.0.0.1:5000/callback',
 		challenge: 'ch',
 		state: 's',
 	});
-	assert.ok(url.startsWith('https://api.hubris.pw/oauth/authorize?response_type=code&'));
+	assert.ok(url.startsWith('https://api.hubris.pro/oauth/authorize?response_type=code&'));
 	assert.ok(url.includes('scope=chat%3Awrite%20models%3Aread%20balance%3Aread%20offline_access'));
 	assert.ok(url.includes('redirect_uri=http%3A%2F%2F127.0.0.1%3A5000%2Fcallback'));
 	assert.ok(!url.includes('+'));

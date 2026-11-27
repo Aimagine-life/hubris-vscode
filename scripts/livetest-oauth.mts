@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fetchBalance } from '../src/balance.ts';
 import { refreshTokens, signIn } from '../src/oauth.ts';
 
-const origin = 'https://api.hubris.pw';
+const origin = 'https://api.hubris.pro';
 const jar = readFileSync(process.argv[2], 'utf8');
 const session = jar.split('\n').map((l) => l.split('\t')).find((f) => f[5] === 'gw_session')?.[6]?.trim();
 if (!session) throw new Error('no session cookie');

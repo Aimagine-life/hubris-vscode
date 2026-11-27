@@ -5,8 +5,8 @@ import { OAuthError, signIn } from './oauth';
 import { HubrisChatProvider, TOP_UP_PAGE } from './provider';
 import { HubrisSession } from './session';
 
-const KEY_PAGE = 'https://hubris.pw/keys';
-const USAGE_PAGE = 'https://hubris.pw/usage';
+const KEY_PAGE = 'https://hubris.pro/keys';
+const USAGE_PAGE = 'https://hubris.pro/usage';
 const BALANCE_EVERY_MS = 5 * 60 * 1000;
 // Chat: Manage Language Models.
 const MANAGE_MODELS = 'workbench.action.chat.manage';
@@ -47,7 +47,7 @@ async function connect(session: HubrisSession): Promise<boolean> {
 	const items: (vscode.QuickPickItem & { run: () => Promise<boolean> })[] = [
 		{
 			label: `$(sign-in) ${vscode.l10n.t('Sign in with the browser')}`,
-			detail: vscode.l10n.t('Confirm access on hubris.pw, no key to copy'),
+			detail: vscode.l10n.t('Confirm access on hubris.pro, no key to copy'),
 			run: () => browserSignIn(session),
 		},
 		{
@@ -161,7 +161,7 @@ async function manage(session: HubrisSession, provider: HubrisChatProvider, stat
 		: [
 				{ label: `$(sign-in) ${vscode.l10n.t('Sign in with the browser')}`, run: () => browserSignIn(session) },
 				{ label: `$(key) ${vscode.l10n.t('Use an API key')}`, run: () => askForKey(session) },
-				{ label: `$(link-external) ${vscode.l10n.t('Create a key on hubris.pw')}`, run: open(KEY_PAGE) },
+				{ label: `$(link-external) ${vscode.l10n.t('Create a key on hubris.pro')}`, run: open(KEY_PAGE) },
 			];
 	const pick = await vscode.window.showQuickPick(items, { title: 'Hubris' });
 	await pick?.run?.();

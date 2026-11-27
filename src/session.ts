@@ -31,13 +31,13 @@ export class HubrisSession implements vscode.Disposable {
 		this.changed.dispose();
 	}
 
-	/** https://api.hubris.pw (no /v1): the OAuth and MCP endpoints live at the root. */
+	/** https://api.hubris.pro (no /v1): the OAuth and MCP endpoints live at the root. */
 	origin(): string {
 		return new URL(this.baseUrl()).origin;
 	}
 
 	baseUrl(): string {
-		const url = vscode.workspace.getConfiguration('hubris').get<string>('baseUrl') || 'https://api.hubris.pw/v1';
+		const url = vscode.workspace.getConfiguration('hubris').get<string>('baseUrl') || 'https://api.hubris.pro/v1';
 		return url.replace(/\/+$/, '');
 	}
 

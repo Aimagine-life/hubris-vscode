@@ -14,7 +14,7 @@ import type { HubrisSession } from './session';
 import { ChatStreamParser, type StreamEvent } from './stream';
 
 const MODEL_CACHE_MS = 10 * 60 * 1000;
-export const TOP_UP_PAGE = 'https://hubris.pw/billing';
+export const TOP_UP_PAGE = 'https://hubris.pro/billing';
 
 export class HubrisChatProvider implements vscode.LanguageModelChatProvider<ModelInfo> {
 	private readonly changed = new vscode.EventEmitter<void>();
